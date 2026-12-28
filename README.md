@@ -12,6 +12,8 @@ with your own key. No account and no telemetry.
 
 Quick start: **install** → **choose a brain** → hold `Ctrl+Win` and talk.
 
+![BackgroundBuddy: your voice becomes action on the desktop](docs/images/hero.png)
+
 ## What you can do
 
 | Say, for example | What happens |
@@ -31,6 +33,12 @@ Listening for clicks, looking at the camera and reading notifications are off un
 Clear requests are handled by rules in the app. For everything else the model is asked what you mean.
 If the model cannot answer, nothing is done.
 
+## The app
+
+| Main window | An approval card |
+|---|---|
+| ![BackgroundBuddy main window](docs/images/app-main.png) | ![An approval card before an action](docs/images/app-card.png) |
+
 ## Safety first
 
 - **It asks first** before send, post, delete, overwrite, buy, book, pay, install, change settings or
@@ -43,6 +51,8 @@ If the model cannot answer, nothing is done.
 More: [`docs/SAFETY.md`](docs/SAFETY.md) · [`docs/PRIVACY.md`](docs/PRIVACY.md).
 
 ## How it works
+
+![The flow: speak, understand, ask first, act, done](docs/images/flow.png)
 
 ```text
  YOUR COMPUTER                                         THE BRAIN

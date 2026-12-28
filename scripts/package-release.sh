@@ -22,7 +22,9 @@ cp scripts/install-windows.ps1 scripts/uninstall-windows.ps1 "$out/"
 cp -r plugin/backgroundbuddy "$out/plugin/"
 rm -rf "$out/plugin/backgroundbuddy/__pycache__"
 mkdir -p "$out/docs"
+mkdir -p "$out/docs/images"
 cp docs/PRIVACY.md docs/SAFETY.md "$out/docs/" 2>/dev/null || true
+cp docs/images/*.png "$out/docs/images/" 2>/dev/null || true
 
 # Cua (MIT, 0.86.0) ships as its checked zip; the installer unpacks it beside the program.
 cua_zip=${BB_CUA_ZIP:-}
