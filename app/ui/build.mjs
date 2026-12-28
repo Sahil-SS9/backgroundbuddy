@@ -6,8 +6,9 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, wri
 import { build } from 'esbuild';
 
 // the bundler does not look at types, so nothing is built while one is wrong
-execFileSync('node_modules/.bin/tsc', ['--noEmit'], { stdio: 'inherit' });
-execFileSync('node_modules/.bin/tailwindcss', ['-i', 'src/tailwind.css', '-o', 'src/tw.css', '--minify'], { stdio: 'pipe' });
+const bin = name => process.platform === 'win32' ? `node_modules/.bin/${name}.cmd` : `node_modules/.bin/${name}`;
+execFileSync(bin('tsc'), ['--noEmit'], { stdio: 'inherit' });
+execFileSync(bin('tailwindcss'), ['-i', 'src/tailwind.css', '-o', 'src/tw.css', '--minify'], { stdio: 'pipe' });
 mkdirSync('dist', { recursive: true });
 // nothing from outside may be loaded, and nothing can be sent anywhere
 const POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'";
