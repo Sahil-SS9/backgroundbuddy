@@ -97,7 +97,7 @@ pub fn inspect(dir: &Path) -> (Vec<String>, bool) {
             }
             Err(e) => {
                 failed = true;
-                line(&mut out, "FAIL", format!("cannot reach the model: {e}"));
+                line(&mut out, "FAIL", format!("brain: {e}"));
             }
         }
     } else {
@@ -134,7 +134,7 @@ pub fn inspect(dir: &Path) -> (Vec<String>, bool) {
                     }
                     Err(e) => {
                         failed = true;
-                        line(&mut out, "FAIL", format!("cannot reach the bridge: {e}"));
+                        line(&mut out, "FAIL", format!("brain: {e}"));
                     }
                 }
             }
@@ -254,7 +254,7 @@ pub fn inspect(dir: &Path) -> (Vec<String>, bool) {
 pub fn run(dir: &Path) -> i32 {
     let (lines, failed) = inspect(dir);
     let report = format!("{}\n", lines.join("\n"));
-    println!("{report}");
+    print!("{report}");
     let _ = std::fs::write(dir.join("self-check.txt"), &report);
     i32::from(failed)
 }

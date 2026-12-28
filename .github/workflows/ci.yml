@@ -28,10 +28,17 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: System libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libx11-dev libxtst-dev libxdo-dev pkg-config libssl-dev
+      - name: Build UI and senses files
+        run: |
+          bash scripts/get-models.sh
+          cd app/ui && npm ci && node build.mjs
       - run: cargo fmt --manifest-path app/Cargo.toml -- --check
       - run: cargo clippy --manifest-path app/Cargo.toml --all-targets -- -D warnings
       - run: cargo test --manifest-path app/Cargo.toml
@@ -42,6 +49,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build UI and senses files
+        shell: bash
+        run: |
+          bash scripts/get-models.sh
+          cd app/ui && npm ci && node build.mjs
       - run: cargo test --manifest-path app/Cargo.toml
 
   ui-build:
@@ -54,6 +69,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: app/ui/package-lock.json
+      - run: bash scripts/get-models.sh
       - run: npm ci
         working-directory: app/ui
       - run: node build.mjs

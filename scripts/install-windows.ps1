@@ -108,9 +108,15 @@ try {
       try { $obj = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json } catch { $obj = $null }
     }
     if (-not $obj) { $obj = New-Object psobject }
+    $oldBrain = $null
+    if ($obj.PSObject.Properties.Name -contains 'brain') { $oldBrain = $obj.brain }
+    $oldSttModel = if ($oldBrain -and $oldBrain.PSObject.Properties.Name -contains 'stt_model') { $oldBrain.stt_model } else { '' }
+    $oldSttUrl = if ($oldBrain -and $oldBrain.PSObject.Properties.Name -contains 'stt_url') { $oldBrain.stt_url } else { '' }
+    $oldSttKey = if ($oldBrain -and $oldBrain.PSObject.Properties.Name -contains 'stt_key') { $oldBrain.stt_key } else { '' }
+    $keepSttModel = if ($SttModel) { $SttModel } else { $oldSttModel }
     $brain = [pscustomobject]@{
       kind = 'openai'; url = $BrainUrl; key = $BrainKey; model = $BrainModel
-      stt_model = $SttModel; stt_url = ''; stt_key = ''
+      stt_model = $keepSttModel; stt_url = $oldSttUrl; stt_key = $oldSttKey
     }
     $obj | Add-Member -NotePropertyName brain -NotePropertyValue $brain -Force
     $json = $obj | ConvertTo-Json -Depth 20
@@ -146,6 +152,11 @@ try {
     $report = Join-Path $InstallDir 'self-check.txt'
     if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report | ForEach-Object { Write-Host $_ } }
     if ($p.ExitCode -ne 0) { Say 'Some checks need attention (see above).' } else { Say 'Self-check passed.' }
+  }
+
+  if ($Start) {
+    Start-Process -FilePath (Join-Path $InstallDir 'backgroundbuddy.exe') -WorkingDirectory $InstallDir
+    Say 'Started BackgroundBuddy'
   }
 
   Say ''
