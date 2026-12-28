@@ -34,7 +34,7 @@ jobs:
       - name: System libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libx11-dev libxtst-dev libxdo-dev pkg-config libssl-dev
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libx11-dev libxtst-dev libxdo-dev libasound2-dev pkg-config libssl-dev
       - name: Build UI and senses files
         run: |
           bash scripts/get-models.sh
