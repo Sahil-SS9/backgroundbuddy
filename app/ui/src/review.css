@@ -1,0 +1,39 @@
+/* The pretend desktop and the panel next to it. Not part of the app. */
+#root { display: flex; }
+body { background: #0a0b0e; }
+.desktop { position: relative; flex: 1; min-width: 0; overflow: hidden; background: radial-gradient(120% 90% at 78% 8%, #3a4766 0, #222a40 38%, #131724 78%); }
+html[data-theme='light'] .desktop { background: radial-gradient(120% 90% at 78% 8%, #c9d6ea 0, #9fb0cd 45%, #7d8fb0 90%); }
+.win { position: absolute; }
+.notes, .chat { font-family: system-ui, sans-serif; background: #23262e; color: #eceef2; border-radius: 10px; border: 1px solid #ffffff1f; box-shadow: 0 20px 50px -20px #000a; overflow: hidden; opacity: .86; transition: opacity .2s, transform .2s; }
+html[data-theme='light'] :is(.notes, .chat) { background: #f0f1f4; color: #1b1e25; border-color: #0000001f; }
+:is(.notes, .chat)[data-front] { opacity: 1; z-index: 1; }
+:is(.notes, .chat) > header { display: flex; gap: 10px; align-items: baseline; padding: 11px 16px; font-size: 13px; border-bottom: 1px solid #8883; }
+:is(.notes, .chat) > header span { opacity: .7; }
+.notes { left: 5%; top: 15%; width: 47%; height: 54%; }
+.chat { right: 5%; top: 22%; width: 36%; height: 46%; }
+.sheet { padding: 22px 26px; font-size: 17px; line-height: 1.6; }
+.sheet p { margin-bottom: 12px; }
+.sheet p[data-selected] span { background: #3b6fd1; color: #fff; }
+.sheet p[data-fresh] span { background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 55%, transparent)); background-repeat: no-repeat; background-size: 100% 100%; background-position: 100% 0; animation: landed 1.5s .15s both; }
+@keyframes landed { to { background-size: 0 100%; } }
+.caret { display: inline-block; width: 2px; height: 21px; background: currentColor; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.talk-log { padding: 18px; display: grid; gap: 12px; font-size: 15px; }
+.talk-log p { justify-self: start; max-width: 88%; padding: 10px 14px; border-radius: 14px; background: #8882; }
+.chat-box { padding: 11px 14px; border-radius: 10px; border: 1px solid #8885; opacity: .7; }
+.tray { position: absolute; right: 18px; top: 16px; display: inline-flex; gap: 8px; align-items: center; padding: 0 14px; min-height: 36px; border-radius: 9px; background: #10131bd9; color: #f1f3f7; font: 500 13.5px system-ui, sans-serif; z-index: 2; }
+.tray:hover { background: #1c202b; }
+.app { left: 0; right: 0; margin: auto; top: 56px; width: min(1000px, calc(100% - 48px)); height: min(700px, calc(100% - 80px)); z-index: 3; border-radius: var(--r); background: var(--ground); box-shadow: 0 40px 100px -30px #000d; overflow: hidden; }
+
+.review { width: 0; flex: none; position: relative; z-index: 20; color: #eef0f4; font-family: system-ui, sans-serif; --well: #0d0f14; --raise: #2b303c; --ink: #eef0f4; --ink2: #aeb4c0; --line: #ffffff1a; --r-s: 9px; --accent: #dfe5f5; --font: system-ui, sans-serif; }
+.review[data-shown] { width: 268px; background: #14161c; border-right: 1px solid #ffffff14; }
+.review-toggle { position: absolute; left: 14px; bottom: 14px; min-height: 34px; padding: 0 14px; border-radius: 9px; background: #2b303c; font-size: 13.5px; white-space: nowrap; }
+.review-in { height: calc(100% - 58px); overflow: auto; padding: 18px 16px 8px; display: grid; gap: 10px; align-content: start; }
+.review h1 { font-size: 18px; font-weight: 650; } .review h2 { font-size: 13px; font-weight: 600; margin-top: 6px; color: var(--ink2); }
+.review p { font-size: 13.5px; color: var(--ink2); } .review .small { font-size: 12.5px; }
+.scenes { display: grid; gap: 3px; }
+.scenes button { text-align: left; padding: 3px 10px 4px; border-radius: 8px; display: grid; }
+.scenes button:hover { background: #2b303c; }
+.scenes b { font-size: 14px; font-weight: 600; } .scenes span { font-size: 12.5px; color: var(--ink2); }
+.holds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .holds span { display: flex; align-items: center; gap: 8px; }
+

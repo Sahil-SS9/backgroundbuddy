@@ -1,0 +1,8 @@
+name: policytools
+version: 0.0.1
+description: "Test-only tools for the BackgroundBuddy approval policy: one read (buddy_list_notes) and one write (buddy_send_note)."
+author: Sahil Saghir
+license: MIT
+provides_tools:
+  - buddy_list_notes
+  - buddy_send_note

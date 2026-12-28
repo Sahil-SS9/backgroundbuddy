@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Privacy and safety
+    url: https://github.com/Sahil-SS9/backgroundbuddy/blob/main/docs/PRIVACY.md
+    about: What stays on your computer and what is sent out
+  - name: Security report
+    url: https://github.com/Sahil-SS9/backgroundbuddy/security/advisories/new
+    about: Report a vulnerability privately

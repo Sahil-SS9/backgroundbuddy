@@ -1,0 +1,61 @@
+# Said while the microphone is open and nobody holds a key. for: it is for the computer, not: it is not.
+for|What's the weather tomorrow?
+for|Open Discord.
+for|Open Discord and go to the war room.
+for|Go to YouTube and play some lo-fi beats.
+for|Minimise all my windows.
+for|Do I have any new emails?
+for|Did Amazon email me?
+for|What's on my screen?
+for|Set the volume to thirty.
+for|Search for the cheapest train to London on Friday.
+for|How many pounds is a hundred euros?
+for|Scroll down a bit.
+for|What did I miss?
+for|Draw me a diagram of how GitHub works.
+for|Find my October invoice.
+for|Play some jazz on Spotify.
+for|What time is it in New York?
+for|Close this window.
+for|Remind me to call the dentist tomorrow.
+for|Go back to the previous page.
+for|Read this page to me.
+for|Who won the match last night?
+for|Write hello, how are you.
+for|Can you check my calendar for tomorrow?
+for|Turn the music off.
+for|Summarise this article for me.
+for|Open Notepad and write a shopping list with milk and eggs.
+for|What does this error mean?
+for|Reply to Tom that one o'clock is fine.
+for|When I clap, open Spotify.
+not|I'll be home at about six, love.
+not|Yeah, I spoke to her yesterday and she was fine with it.
+not|Can you pass me the salt?
+not|Did you take the bins out?
+not|No, I think the second one was better.
+not|So anyway, that's what he told me.
+not|Dinner's ready!
+not|Could you open the window please, it's hot in here.
+not|What do you want for dinner?
+not|Mum, where are my football boots?
+not|Okay, let's go around the table and everyone gives a quick update.
+not|I'm just going to put the kettle on.
+not|And that's why the empire fell in the fifth century.
+not|Hello, this is Sahil speaking. Yes, that's right.
+not|You're listening to BBC Radio 4.
+not|Have you seen the new season? It's brilliant.
+not|I love you too, bye.
+not|Sorry, I'm on a call.
+not|He shoots, he scores! What a goal!
+not|Hmm, where did I put that.
+not|Thanks, that's really kind of you.
+not|I'll send you the report by Friday.
+not|Are you coming to bed?
+not|Right, so the budget is about forty thousand.
+not|Don't touch that, it's hot.
+not|Do you remember when we went to Leeds?
+not|Subscribe to the channel and hit the bell.
+not|Shall we watch a film tonight?
+not|Come here, boy. Good dog.
+not|Tell your brother to come downstairs.

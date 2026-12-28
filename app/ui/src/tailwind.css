@@ -1,0 +1,4 @@
+/* only for the React Bits components, which are written with Tailwind classes */
+@import "tailwindcss" source(none);
+@source "./vendor/**/*.tsx";
+@source "./looks/*.tsx";

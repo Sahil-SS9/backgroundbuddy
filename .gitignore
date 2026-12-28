@@ -1,0 +1,11 @@
+# build outputs, not source
+dist/
+app/target/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+app/ui/node_modules/
+app/ui/dist/
+app/ui/src/tw.css
+app/ui/models/

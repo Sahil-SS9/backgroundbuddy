@@ -1,0 +1,21 @@
+// The hidden page with a pretend webcam: node camera.mjs film.mjpeg [seconds] [swipes,waves,face]
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { existsSync, readFileSync } from 'node:fs';
+const { chromium } = createRequire(process.env.BB_PLAYWRIGHT ?? (process.cwd() + '/'))('playwright-core');
+const [film, seconds = '40', want = 'swipes,waves,face'] = process.argv.slice(2), wants = ['swipes', 'waves', 'face'].map(w => want.split(',').includes(w));
+const srv = createServer((q, r) => { const p = 'dist' + q.url.split('?')[0]; if (p.includes('..') || !existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': p.endsWith('.js') ? 'text/javascript' : p.endsWith('.wasm') ? 'application/wasm' : p.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); r.end(readFileSync(p)); }).listen(0, '127.0.0.1');
+await new Promise(r => srv.on('listening', r));
+const b = await chromium.launch({ executablePath: process.env.BB_CHROME || undefined, args: ['--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${film}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const c = await b.newContext(); if (process.env.DENY !== '1') await c.grantPermissions(['camera']);
+const p = await c.newPage(); p.on('pageerror', e => console.log('page error', String(e).slice(0, 200)));
+const asked = []; p.on('request', r => { if (!r.url().startsWith('http://127.0.0.1:')) asked.push(r.url()); });
+await p.addInitScript(() => { window.said = []; window.ipc = { postMessage: t => window.said.push([Math.round(performance.now()), JSON.parse(t)]) }; });
+await p.goto(`http://127.0.0.1:${srv.address().port}/senses/index.html`);
+const start = await p.evaluate(w => { sense.see(...w); return performance.now(); }, wants);
+await p.waitForTimeout(Number(seconds) * 1000);
+await p.evaluate(() => sense.see(false, false, false)); await p.waitForTimeout(600);
+const before = await p.evaluate(() => said.length); await p.waitForTimeout(4000);
+for (const [t, x] of await p.evaluate(() => said)) if (x.do !== 'ready') console.log(((t - start) / 1000).toFixed(1).padStart(6), 's', JSON.stringify(x));
+console.log('after it was switched off it said', (await p.evaluate(() => said.length)) - before, 'things; it asked other computers for', asked.length, 'things');
+await b.close(); srv.close();

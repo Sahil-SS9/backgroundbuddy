@@ -1,0 +1,67 @@
+[package]
+name = "backgroundbuddy"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "BackgroundBuddy: a push-to-talk desktop assistant for Hermes Agent"
+publish = false
+
+[features]
+# only for scripts/linux-rehearse.sh: talk keys come from a pipe instead of the keyboard
+rehearse = []
+
+[dependencies]
+tao = { version = "0.34", default-features = false, features = ["rwh_06", "x11"] }
+wry = { version = "0.53", default-features = false, features = ["protocol", "os-webview", "x11"] }
+handy-keys = "0.3.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false }
+base64 = "0.23"
+image = { version = "0.25", default-features = false, features = ["png"] }
+cpal = "0.18"
+hound = "3.5"
+fancy-regex = "0.22"
+# the small speech models in the folder "ears"; the library itself lies there too
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-22"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+# the version that wry uses; only to answer the hidden page's question about the camera
+webview2-com = "0.38"
+tray-icon = "0.21"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Media_Audio",
+  "Win32_System_Com",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_Security",
+  "Win32_System_Ole",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Controls",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "ApplicationModel",
+  "Foundation",
+  "Foundation_Collections",
+  "UI_Notifications",
+  "UI_Notifications_Management",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "clipboard"] } # examples/paste_box.rs pastes for real
+
+[profile.release]
+strip = true
+lto = "thin"

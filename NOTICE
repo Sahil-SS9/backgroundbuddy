@@ -1,0 +1,57 @@
+BackgroundBuddy
+Copyright (c) 2026 Sahil Saghir
+
+BackgroundBuddy is licensed under the MIT License (see LICENSE), except for the parts
+named below, which stay under the licence of the work they come from.
+
+TerpPilot
+  https://github.com/OnlyTerp/TerpPilot
+  Copyright 2026 OnlyTerp
+  Licensed under the Apache License, Version 2.0 (see licences/Apache-2.0.txt).
+
+  Used in:
+    app/src/tidy.rs     ported from Python to Rust from src/dictate.py and src/words.py
+                        of TerpPilot 0.4.12 (commit 6fe3a481), with its test phrases from
+                        lab/dictate_test.py. Changed: English only, a plain word list,
+                        no tokenizer lookups.
+
+  TerpPilot's own notice: "TerpPilot is an independent project. It is not made, endorsed
+  or supported by OpenAI, Anthropic, Microsoft, Google or Cua AI."
+  BackgroundBuddy is not made, endorsed or supported by OnlyTerp.
+
+React Bits
+  https://github.com/DavidHDev/react-bits
+  Copyright (c) 2026 David Haz
+  MIT + Commons Clause (see app/ui/src/vendor/react-bits/LICENSE.md). These files are not under
+  BackgroundBuddy's MIT License: they may be used inside this application, but not sold or
+  passed on as components.
+  Used in app/ui/src/vendor/react-bits, unchanged: Strands, HoldButton.
+
+Speech on the laptop (folder "ears", see scripts/ears.sh)
+  Silero VAD, https://github.com/snakers4/silero-vad, MIT
+  Moonshine Tiny, https://github.com/usefulsensors/moonshine, MIT, as converted by onnx-community
+  ONNX Runtime, Copyright (c) Microsoft Corporation, MIT (LICENSE and ThirdPartyNotices.txt are
+  in the folder)
+
+WebView2Loader.dll
+  Copyright (C) Microsoft Corporation. Part of the Microsoft Edge WebView2 SDK, passed on unchanged
+  next to the Windows program as its licence allows (see licences/WebView2-SDK.txt).
+
+MediaPipe Tasks 1.5.0 (audio, vision), YAMNet, and the models hand.task and face.task
+  https://github.com/google-ai-edge/mediapipe
+  Copyright The MediaPipe Authors / Google LLC. Licensed under the Apache License, Version 2.0
+  (see licences/Apache-2.0.txt). Passed on unchanged in the folder senses next to the program.
+
+The swipes in app/ui/src/swipe.bin and research/motion/swipe.pt
+  Learned from IPN Hand and IPN HandS, https://github.com/GibranBenitez/IPN-hand
+  G. Benitez-Garcia et al., ICPR 2020 and Applied Sciences 2025. CC BY 4.0. The recordings
+  themselves are not included; what was made from them is a small network.
+
+Cua Driver 0.86.0 (only if it is installed with scripts/laptop-cua.sh)
+  https://github.com/trycua/cua
+  MIT License. Its licence and its own notices lie next to it in the folder cua. Unchanged.
+
+scripts/wine/click.wav
+  From "Snapping fingers.ogv" on Wikimedia Commons, CC0 1.0. Only used for a test.
+
+Font: Hanken Grotesk, SIL Open Font License 1.1. Icons: Hugeicons free set, MIT.

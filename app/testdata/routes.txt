@@ -1,0 +1,154 @@
+# What is meant? set|app in front|what the cursor is in|answer|what was said
+# Written before the rules in src/router.rs were tuned. "hold" lines are only for the score.
+dev|Slack|text|write|Hey Tom, I'm running about ten minutes late.
+dev|Slack|text|write|Can you send me the invoice by Friday?
+dev|Slack|text|write|Sounds good, let's go with the second option.
+dev|Outlook|text|write|Hi Sarah, thanks for getting back to me so quickly.
+dev|Outlook|text|write|Please find the report attached.
+dev|Outlook|text|write|What do you think about moving the launch to Thursday?
+dev|Notepad|text|write|Buy milk, eggs and bread.
+dev|Notepad|text|write|Hello, this is a test.
+dev|Notepad|text|write|The meeting starts at three and should last about an hour.
+dev|Word|text|write|The results show a clear improvement over last year.
+dev|Word|text|write|Open questions remain about the second experiment.
+dev|WhatsApp|text|write|Are you free tonight?
+dev|WhatsApp|text|write|Call me when you get home.
+dev|WhatsApp|text|write|Happy Christmas! Give my love to the kids.
+dev|Google Chrome|text|write|best pizza in Leeds
+dev|Visual Studio Code|text|write|This function returns the first user who is still active.
+dev|Slack|text|write|I'll add it to the list and get back to you tomorrow.
+dev|Outlook|text|write|Could you check whether the contract has been signed?
+dev|Notepad|text|write|Type hello world.
+dev|Slack|text|write|Let's meet on Tuesday. No, make that Thursday.
+dev|Outlook|text, some of it selected|rewrite|Make this more polite.
+dev|Word|text, some of it selected|rewrite|Fix the spelling.
+dev|Slack|text, some of it selected|rewrite|Translate it to French.
+dev|Notepad|text, some of it selected|rewrite|Turn this into a bullet list.
+dev|Outlook|text, some of it selected|rewrite|Shorter please.
+dev|Word|text, some of it selected|rewrite|Can you rewrite that so it sounds less formal?
+dev|Notepad|text, some of it selected|rewrite|Make this uppercase.
+dev|Slack|text, some of it selected|rewrite|Add the date next to Thursday.
+dev|Google Chrome|nothing|see|What does this error mean?
+dev|Google Chrome|nothing|see|What am I looking at?
+dev|Excel|nothing|see|Which of these numbers is the highest?
+dev|Photos|nothing|see|Who is in this picture?
+dev|Google Chrome|nothing|see|Summarise this page for me.
+dev|Visual Studio Code|text|see|What's wrong with the code on my screen?
+dev|Google Chrome|nothing|see|What does this say?
+dev|Google Chrome|nothing|act|Can you open up the Chrome browser?
+dev|File Explorer|nothing|act|Open Spotify.
+dev|Google Chrome|nothing|act|Go to youtube.com.
+dev|Google Chrome|nothing|act|Remind me to call the bank tomorrow at nine.
+dev|Google Chrome|nothing|act|When am I free on Thursday?
+dev|Slack|nothing|act|Send Jordan the latest launch deck.
+dev|Outlook|nothing|act|Do I have any new emails from Anna?
+dev|the desktop|nothing|act|Add a note saying hello from my laptop.
+dev|the desktop|nothing|act|What's the weather like tomorrow?
+dev|the desktop|nothing|act|Find the cheapest train to London on Friday.
+dev|Spotify|nothing|act|Pause the music.
+dev|Notepad|text|act|Hermes, add a meeting with Tom on Monday at ten.
+dev|Slack|text|act|Hey Hermes, what's on my calendar today?
+dev|Outlook|text|act|Jarvis, open Spotify.
+dev|Word|text|act|Remind me to finish this tomorrow morning.
+dev|Notepad|text|act|Open the calculator.
+dev|Word|text|act|Search the web for the population of Norway.
+dev|Notepad|text|act|Can you open up Chrome for me?
+dev|Visual Studio Code|text|act|Hermes, run the tests and tell me if anything fails.
+dev|Google Chrome|text|act|Go to bbc.co.uk.
+dev|the desktop|nothing|act|Turn the volume down.
+dev|File Explorer|nothing|act|Move all the screenshots into one folder.
+dev|the desktop|nothing|act|Delete the last note.
+dev|Google Chrome|nothing|act|Book a table for two on Saturday evening.
+dev|the desktop|nothing|act|How many minutes are there in a week?
+hold|WhatsApp|text|write|Can you pick up the kids at five?
+hold|WhatsApp|text|write|No worries, see you there!
+hold|Slack|text|write|Open the pull request whenever you're ready and I'll review it.
+hold|Slack|text|write|Is the server still down for you?
+hold|Outlook|text|write|Send it over when you have a moment, there's no rush.
+hold|Outlook|text|write|Dear Mr Patel, I am writing about my order from last week.
+hold|Word|text|write|In this chapter we look at how the city changed after the war.
+hold|Notepad|text|write|Ideas for the garden: more lavender, fewer roses.
+hold|Notepad|text|write|Remember to water the plants.
+hold|Microsoft Teams|text|write|I've just finished the slides, could you have a quick look?
+hold|Google Chrome|text|write|how to descale a kettle
+hold|Slack|text|write|What does this error mean, do you know?
+hold|Discord|text|write|That was so funny, I nearly fell off my chair.
+hold|Outlook|text|write|I would like to cancel my subscription at the end of the month.
+hold|Outlook|text, some of it selected|rewrite|Say this in a friendlier way.
+hold|Word|text, some of it selected|rewrite|Correct the grammar please.
+hold|Slack|text, some of it selected|rewrite|Cut this down to one sentence.
+hold|Notepad|text, some of it selected|rewrite|Put these in alphabetical order.
+hold|Word|text, some of it selected|rewrite|Change Monday to Wednesday.
+hold|Outlook|text, some of it selected|rewrite|In German.
+hold|Google Chrome|nothing|see|Is this website safe?
+new|the desktop|nothing|see|Can you tell me what's on my screen?
+new|Notepad|text|see|Can you tell me what's on my screen?
+new|Google Chrome|nothing|see|Could you please explain this to me?
+new|Google Chrome|nothing|see|Tell me what this page is about.
+new|Outlook|text|see|Hermes, look at my screen and tell me what's wrong.
+new|Teams|text|write|Can you tell me what time the meeting starts?
+new|Teams|text|write|Can you see my screen now?
+new|WhatsApp|text|write|Tell me when you're home.
+new|the desktop|nothing|act|Open up BBC News.
+new|Slack|text|act|Open Hacker News.
+new|the desktop|nothing|act|Can you tell me what the weather is like?
+new|Notepad|text|act|When I click my fingers, you minimize all my windows and open Discord and start scrolling.
+new|the desktop|nothing|act|When I slide my hand down in front of the screen you minimize the window I'm looking at.
+new|Slack|text|act|Minimise all my windows.
+new|Slack|text|act|Stop scrolling.
+new|Outlook|text|act|Tell me when Anna writes.
+new|Notepad|text|act|Forget the clap shortcut.
+new|Word|text|act|What shortcuts do I have?
+new|Word|text|act|What did I miss?
+new|the desktop|nothing|act|Do I have any new messages?
+new|Notepad|text|act|Learn my finger click.
+new|Notepad|text|act|Can you undo that for me?
+new|Notepad|text|act|Undo that.
+new|the desktop|nothing|act|Do I have any new emails?
+new|Word|text|act|What's the weather like in London tomorrow?
+new|Word|text|act|What's in the news today?
+new|the desktop|nothing|act|Open Discord and go to the war room.
+new|Word|text|act|Open Chrome, go to YouTube and play some lo-fi music.
+new|Notepad|text|act|Go to Spotify and put on some jazz.
+new|Slack|text|act|Open Notepad and write a shopping list with milk and eggs.
+new|Outlook|text|write|Open the attachment and tell me what you think.
+new|WhatsApp|text|write|Go to the shop and get some milk please.
+new|Teams|text|write|Can you open the report and check the numbers on page two?
+new|Word|text|write|Undo the screws at the back before you lift the lid.
+new|Google Chrome|text|act|Fill in this form with my name and tomorrow's date.
+new|Outlook|nothing|act|Click the send button.
+new|Settings|nothing|act|Tick the box for dark mode.
+new|Google Chrome|text|act|Put Anna Smith in the name field.
+new|Google Chrome|text|act|Enter my postcode in the box and press continue.
+new|WhatsApp|text|write|Put the kettle on, I'm nearly home.
+new|Word|text|write|Enter the building through the side door after six.
+new|Slack|text|write|Click the link I sent you and tell me what you think.
+new|Outlook|text|write|Open the file I sent over and let me know if it works.
+new|Word|text|act|Teach you my clap.
+new|Word|text|write|Forget about the invoice, we will send a new one.
+new|Word|text|write|Learn the words by heart before Monday.
+new|Notepad|text|act|Minimise this and open Spotify.
+new|WhatsApp|text|write|When I clap my hands the baby always laughs.
+new|Word|text|write|Minimise the risk of fire by checking the cables every month.
+new|Slack|text|write|If you're free tomorrow, let's have lunch.
+new|Outlook|text|write|When I spoke to the customer she was very happy.
+new|Teams|text|write|Pause for a moment and think about what we want.
+hold|Excel|nothing|see|Explain this chart to me.
+hold|Settings|nothing|see|Where do I click to change my password?
+hold|Google Chrome|nothing|see|Translate what's on the screen.
+hold|PDF reader|nothing|see|What's the total on this invoice?
+hold|the desktop|nothing|act|Launch Word.
+hold|the desktop|nothing|act|Set a timer for ten minutes.
+hold|Google Chrome|nothing|act|Text Priya that I'm on my way.
+hold|the desktop|nothing|act|What did Jordan say about the launch?
+hold|Outlook|nothing|act|Archive everything older than a month.
+hold|the desktop|nothing|act|Who won the football last night?
+hold|File Explorer|nothing|act|Find the invoice from October.
+hold|Slack|text|act|Hermes, tell me when Anna writes back.
+hold|Word|text|act|Open Notepad.
+hold|Notepad|text|act|Okay Hermes, email this to Tom.
+hold|Outlook|text|act|Jarvis, when is my next meeting?
+hold|Google Chrome|text|act|Visit github.com please.
+hold|the desktop|nothing|act|Start a coding session for the login bug.
+hold|Word|text|act|Hermes, what's the capital of Peru?
+hold|the desktop|nothing|act|Lock the screen in five minutes.

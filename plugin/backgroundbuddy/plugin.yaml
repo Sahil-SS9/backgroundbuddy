@@ -1,0 +1,10 @@
+name: backgroundbuddy
+version: 0.1.0
+description: "BackgroundBuddy: push-to-talk voice for Hermes. Pairs the BackgroundBuddy desktop app and puts an approval card in front of any tool call that could send, post, change or delete something."
+author: Sahil Saghir
+license: MIT
+provides_tools:
+  - backgroundbuddy_pair
+provides_hooks:
+  - pre_tool_call
+  - post_approval_response
