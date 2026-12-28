@@ -171,8 +171,17 @@ and `ask` (mark a part of the screen).
 
 ## Build
 
+The web UI and the gesture models are built first:
+
+```bash
+scripts/get-models.sh                      # MediaPipe models (Apache 2.0) into app/ui/models
+cd app/ui && npm ci && node build.mjs      # app/ui/dist/app.html + app/ui/dist/senses
+```
+
 - Windows exe (from Linux, in Docker): `scripts/windows-build.sh` → `dist/backgroundbuddy.exe`
+  (it also runs the UI build and puts the wake-phrase files in `dist/ears`)
 - Linux: `cd app && cargo build --release` → `app/target/release/backgroundbuddy`
+  (its `ears/libonnxruntime.so` comes from `scripts/ears.sh linux dist/ears`, pointed to with `BB_EARS`)
 
 ## Tests
 

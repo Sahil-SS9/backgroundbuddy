@@ -15,10 +15,11 @@ You need Rust (stable, 2024 edition), Node 22+ for the UI, and Python 3.11+ with
 plugin.
 
 ```bash
-cd app && cargo test              # app logic
-cargo run                         # Linux desktop build (needs a desktop session)
-cd ../plugin && python -m pytest tests -q   # plugin policy and bridge
-cd ../app/ui && npm ci && node build.mjs    # web UI bundle (writes dist/app.html)
+scripts/get-models.sh                       # MediaPipe models for app/ui/models
+cd app/ui && npm ci && node build.mjs       # web UI bundle (writes dist/app.html + dist/senses)
+cd ../.. && (cd app && cargo test)          # app logic
+(cd app && cargo run)                       # Linux desktop build (needs a desktop session)
+(cd plugin && python -m pytest tests -q)    # plugin policy and bridge
 ```
 
 Windows exe from Linux (Docker): `scripts/windows-build.sh` → `dist/backgroundbuddy.exe`.
