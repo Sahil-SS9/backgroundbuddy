@@ -344,11 +344,9 @@ impl Bridge {
                 } else {
                     Value::String(user.to_string())
                 };
-                let mut messages = vec![serde_json::json!({ "role": "system", "content": system })];
+                let mut messages = Vec::new();
                 if !system.trim().is_empty() {
-                    // keep it
-                } else {
-                    messages.clear();
+                    messages.push(serde_json::json!({ "role": "system", "content": system }));
                 }
                 messages.push(serde_json::json!({ "role": "user", "content": content }));
                 let body = serde_json::json!({ "model": d.model, "messages": messages });
@@ -392,13 +390,27 @@ impl Bridge {
             }
             Mode::Direct(d) => {
                 let id = format!("run{}", d.next.fetch_add(1, Ordering::SeqCst));
-                d.runs.lock().unwrap().insert(
+                let mut runs = d.runs.lock().unwrap();
+                // keep only the last runs: finished ones are no longer needed
+                if runs.len() >= 64 {
+                    let stale: Vec<String> = runs
+                        .iter()
+                        .filter(|(_, state)| state.is_over())
+                        .map(|(key, _)| key.clone())
+                        .take(runs.len().saturating_sub(31))
+                        .collect();
+                    for key in stale {
+                        runs.remove(&key);
+                    }
+                }
+                runs.insert(
                     id.clone(),
                     RunState {
                         status: "running".into(),
                         ..Default::default()
                     },
                 );
+                drop(runs);
                 let me = self.clone();
                 let id_in = id.clone();
                 let input = input.to_string();

@@ -44,13 +44,12 @@ try {
     Say "Downloading $base/backgroundbuddy-windows-x64.zip"
     Invoke-WebRequest -UseBasicParsing -Uri "$base/backgroundbuddy-windows-x64.zip" -OutFile $zip
     $shaFile = Join-Path $tmp 'backgroundbuddy-windows-x64.zip.sha256'
-    try { Invoke-WebRequest -UseBasicParsing -Uri "$base/backgroundbuddy-windows-x64.zip.sha256" -OutFile $shaFile -ErrorAction Stop } catch { $shaFile = $null }
-    if ($shaFile -and (Test-Path $shaFile)) {
-      $want = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
-      $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-      if ($want -ne $got) { Fail 'the download does not match its published checksum; nothing was installed' }
-      Say 'Checksum OK'
-    }
+    try { Invoke-WebRequest -UseBasicParsing -Uri "$base/backgroundbuddy-windows-x64.zip.sha256" -OutFile $shaFile -ErrorAction Stop }
+    catch { Fail 'the release checksum could not be downloaded; nothing was installed. Try again, or use -ZipPath with a copy you trust.' }
+    $want = ((Get-Content $shaFile -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
+    $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($want -ne $got) { Fail 'the download does not match its published checksum; nothing was installed' }
+    Say 'Checksum OK'
   }
   if (-not (Test-Path -LiteralPath $zip)) { Fail "package not found: $zip" }
 
@@ -96,7 +95,9 @@ try {
     $answer = Read-Host 'OpenAI-compatible address (leave empty to pair Hermes later, for example https://api.openai.com/v1)'
     if ($answer) {
       $BrainUrl = $answer
-      $BrainKey = Read-Host 'API key (leave empty for a local server that needs none)'
+      $sec = Read-Host 'API key (leave empty for a local server that needs none)' -AsSecureString
+      $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+      try { $BrainKey = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
       $BrainModel = Read-Host 'Model (for example gpt-4o-mini, or qwen3.5:4b for Ollama)'
       $SttModel = Read-Host 'Speech-to-text model (leave empty for none, or whisper-1)'
     }
